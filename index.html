@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prometeon 50.0.0</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#eef3f9}
+
+/* esconder visual antigo sem quebrar sistema */
+header{
+  opacity:0;
+  height:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+/* novo header */
+.novo-header{
+padding:20px 16px 10px;
+background:linear-gradient(135deg,#1b2f6d,#3f6fd1);
+color:white;
+border-radius:0 0 24px 24px;
+}
+
+.topo-linha{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.titulo{
+font-size:26px;
+font-weight:700;
+}
+
+.btn-sair{
+background:rgba(255,255,255,0.2);
+border:none;
+padding:8px 14px;
+border-radius:10px;
+color:white;
+font-size:14px;
+}
+
+.sub-info{
+margin-top:6px;
+font-size:13px;
+opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="novo-header">
+  <div class="topo-linha">
+    <div class="titulo">Manutenção Prometeon</div>
+    <button class="btn-sair" onclick="logout()">Sair</button>
+  </div>
+  <div class="sub-info" id="userInfoNovo">Usuário</div>
+</div>
+
+<script>
+function atualizarHeaderUsuario(){
+  const user=document.getElementById('userInfo');
+  const novo=document.getElementById('userInfoNovo');
+  if(user && novo){
+    novo.innerText=user.innerText;
+  }
+}
+setTimeout(atualizarHeaderUsuario,1000);
+</script>
+
+</body>
+</html>
